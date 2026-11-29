@@ -1,0 +1,37 @@
+#include "carte_campus.hpp"
+#include <exception>
+#include <print>
+
+int main()
+{
+    try {
+        CarteCampus carte{"C-000123", "UIN-2026-001"};
+        carte.recharger(5'000);
+
+        if (!carte.payer(1'500, "Cafétéria")) {
+            std::println("Paiement refusé");
+        }
+
+        if (!carte.payer(4'000, "Reprographie")) {
+            std::println("Paiement de 4 000 F refusé : solde insuffisant ({} F)", carte.solde());
+        }
+
+        std::println("\nHistorique de la carte {} :", carte.numero());
+        for (const auto& [type, montant, libelle, soldeApres] : carte.historique()) {
+            std::println("{:<12} {:>+8} F | solde : {:>7} F",
+                         libelle,
+                         type == TypeOperation::Recharge ? montant : -montant,
+                         soldeApres);
+        }
+
+        // Test d'exception sur carte bloquée
+        carte.bloquer();
+        std::println("\nTentative de recharge sur carte bloquée...");
+        carte.recharger(1'000); // Lève std::logic_error
+
+    } catch (const std::exception& e) {
+        std::println(stderr, "Erreur capturée : {}", e.what());
+    }
+
+    return 0;
+}
