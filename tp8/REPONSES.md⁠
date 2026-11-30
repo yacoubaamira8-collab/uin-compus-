@@ -1,0 +1,14 @@
+# Observations et Réponses aux questions du TP 8
+
+## Partie A : Objets simples & Cycle de vie
+1. **Ordre de destruction :** Les objets locaux sur la pile sont détruits dans l'ordre exactement inverse de leur construction (`t2` puis `t1`).
+2. **Référence non-const sur temporaire :** Supprimer `const` dans `Traceur& ref = Traceur{"test"};` provoque une erreur de compilation car un objet temporaire (*rvalue*) ne peut pas être lié à une référence lvalue non-constante.
+3. **Pointeur brut sans delete :** Allouer avec `new Traceur("fuite")` sans appeler `delete` affiche la ligne de construction mais **jamais** la ligne de destruction, ce qui génère une fuite mémoire détectée par LeakSanitizer.
+4. **`std::unique_ptr` :** En remplaçant par `make_unique`, la destruction est déclenchée automatiquement dès que le pointeur intelligent quitte sa portée (principe du RAII).
+
+## Partie B : Exceptions pendant la construction
+1. Pour `Fragile(true)`, les membres `premier_` et `second_` sont construits. Lorsque le corps du constructeur lève l'exception, `second_` puis `premier_` sont détruits dans l'ordre inverse, mais le corps du destructeur `~Fragile()` n'est **jamais** exécuté car l'objet `Fragile` n'a pas été totalement construit.
+
+## Partie C : Objets dans un std::vector
+1. **Variante 1 (push_back sans reserve) :** Génère plusieurs copies temporaires et réallocations mémoires.
+2. **Variante 4 (emplace_back avec reserve) :** Réalise **0 copie**. `reserve(3)` alloue l'espace nécessaire dès le départ, et `emplace_back` construit les objets directement sur place dans la mémoire du vecteur.
