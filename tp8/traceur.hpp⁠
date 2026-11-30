@@ -1,0 +1,33 @@
+#pragma once
+
+#include <print>
+#include <string>
+#include <utility>
+
+class Traceur {
+public:
+    explicit Traceur(std::string nom) : nom_{std::move(nom)} {
+        std::println("+ construction de {}", nom_);
+    }
+
+    ~Traceur() {
+        std::println("- destruction de {}", nom_);
+    }
+
+    Traceur(const Traceur& autre) : nom_{autre.nom_ + " (copie)"} {
+        std::println("+ COPIE de {}", nom_);
+    }
+
+    Traceur& operator=(const Traceur& autre) {
+        if (this != &autre) {
+            nom_ = autre.nom_ + " (affectation)";
+            std::println("= AFFECTATION de {}", nom_);
+        }
+        return *this;
+    }
+
+    const std::string& nom() const { return nom_; }
+
+private:
+    std::string nom_;
+};
