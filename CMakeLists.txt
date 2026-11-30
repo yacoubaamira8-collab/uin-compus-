@@ -10,6 +10,9 @@ add_library(uincampus_core)
     src/regles.cpp
     src/saisie.cpp
     src/calculs.cpp
+    src/note.cpp
+    src/ue.cpp
+    src/etudiant.cpp
 )
 target_include_directories(uincampus_core PUBLIC includ)
 target_compile_options(uincampus_core PRIVATE -wall -wextra -wpedantic)
