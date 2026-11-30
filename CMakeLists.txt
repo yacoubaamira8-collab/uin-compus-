@@ -18,5 +18,6 @@ target_include_directories(uincampus_core PUBLIC includ)
 target_compile_options(uincampus_core PRIVATE -wall -wextra -wpedantic)
 add_executable(uin-campus app/main.cpp)
 target_link_libraries(uin-campus PRIVATE uincampus_core)
-target_compile_option(uin-campus PRIVATE -wall -wextra -wpedantic)
+add_executable(tp8_traceur tp8/main_tp8.cpp)
+target_compile_option(tp8_traceur PRIVATE -wall -wextra -wpedantic)
 
