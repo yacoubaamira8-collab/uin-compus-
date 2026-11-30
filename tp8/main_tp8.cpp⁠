@@ -1,0 +1,81 @@
+#include "traceur.hpp"
+#include <exception>
+#include <memory>
+#include <print>
+#include <vector>
+
+class Fragile {
+public:
+    explicit Fragile(bool echouer) : premier_{"premier"}, second_{"second"} {
+        if (echouer) {
+            throw std::runtime_error("échec du constructeur de Fragile");
+        }
+    }
+    ~Fragile() { std::println(" corps du destructeur de Fragile"); }
+
+private:
+    Traceur premier_;
+    Traceur second_;
+};
+
+void testerPartieA() {
+    std::println("=== PARTIE A : Objets simples & Gestion de mémoire ===");
+
+    {
+        std::println("--- Allocation automatique sur la pile ---");
+        Traceur t1{"t1"};
+        Traceur t2{"t2"};
+    }
+
+    {
+        std::println("\n--- Pointeur intelligent (std::unique_ptr) ---");
+        auto p = std::make_unique<Traceur>("dynamique_RAII");
+        std::println("L'objet dynamique existe encore ici...");
+    }
+    std::println("Sortie du bloc de p.");
+}
+
+void testerPartieB() {
+    std::println("\n=== PARTIE B : Exceptions pendant la construction ===");
+    try {
+        std::println("Tentative d'instanciation de Fragile(true)...");
+        Fragile f{true};
+    } catch (const std::exception& e) {
+        std::println("Exception capturée : {}", e.what());
+    }
+
+    try {
+        std::println("\nTentative d'instanciation de Fragile(false)...");
+        Fragile f{false};
+    } catch (const std::exception& e) {
+        std::println("Exception capturée : {}", e.what());
+    }
+}
+
+void testerPartieC() {
+    std::println("\n=== PARTIE C : Objets dans un std::vector ===");
+
+    std::println("--- Variante 1 : push_back sans reserve ---");
+    {
+        std::vector<Traceur> v;
+        v.push_back(Traceur{"A"});
+        v.push_back(Traceur{"B"});
+        v.push_back(Traceur{"C"});
+    }
+
+    std::println("\n--- Variante 4 : emplace_back avec reserve(3) ---");
+    {
+        std::vector<Traceur> v;
+        v.reserve(3);
+        v.emplace_back("A");
+        v.emplace_back("B");
+        v.emplace_back("C");
+    }
+}
+
+int main() {
+    testerPartieA();
+    testerPartieB();
+    testerPartieC();
+    return 0;
+}
