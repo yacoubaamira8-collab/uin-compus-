@@ -41,6 +41,8 @@ public:
 
     [[nodiscard]] bool assure(std::string_view codeUE) const;
     [[nodiscard]] const std::vector<std::string>& uesAssurees() const { return uesAssurees_; }
+[[nodiscard]] std::string nomComplet() const override;
+[[nodiscard]] std::string_view statut() const override { return "Enseignant"; }
 
 private:
     Grade grade_;
