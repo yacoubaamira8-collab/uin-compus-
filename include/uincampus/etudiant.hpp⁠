@@ -25,7 +25,8 @@ struct ResultatUE {
 /// Étudiant inscrit à l'UIN, dérivé de Personne.
 class Etudiant : public Personne {
 public:
-    explicit Etudiant(Identite identite);
+[[nodiscard]] std::string_view statut() const override { return "Étudiant"; }
+  explicit Etudiant(Identite identite);
     Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats);
 
     [[nodiscard]] const std::string& matricule() const { return matricule_; }
