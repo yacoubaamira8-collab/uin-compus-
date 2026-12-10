@@ -1,23 +1,26 @@
-cmake_minimun_required(VERSION 3.25)
-projet(uin-campus LANGUAGES CXX)
+cmake_minimum_required(VERSION 3.25)
+project(uin_campus LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDAR 23)
-set(CMAKE_CXX_STANDAR_REQUIRED ON)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_library(uincampus_core)
+add_library(uincampus_core
     src/version.cpp
     src/regles.cpp
     src/saisie.cpp
     src/calculs.cpp
+    src/personne.cpp
     src/note.cpp
     src/ue.cpp
     src/etudiant.cpp
+    src/enseignant.cpp
+    src/administratif.cpp
 )
-target_include_directories(uincampus_core PUBLIC includ)
-target_compile_options(uincampus_core PRIVATE -wall -wextra -wpedantic)
-add_executable(uin-campus app/main.cpp)
-target_link_libraries(uin-campus PRIVATE uincampus_core)
-add_executable(tp8_traceur tp8/main_tp8.cpp)
-target_compile_option(tp8_traceur PRIVATE -wall -wextra -wpedantic)
+
+target_include_directories(uincampus_core PUBLIC include)
+target_compile_options(uincampus_core PRIVATE -Wall -Wextra -Wpedantic)
+
+add_executable(tp12_moniteur tp12/main_tp12.cpp)
+target_compile_options(tp12_moniteur PRIVATE -Wall -Wextra -Wpedantic)
 
