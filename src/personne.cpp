@@ -1,6 +1,7 @@
 #include "uincampus/personne.hpp"
 #include <format>
 #include <stdexcept>
+#include <type_traits>
 #include <utility>
 
 namespace uin {
@@ -22,5 +23,9 @@ void Personne::verifierNonVide(std::string_view valeur, std::string_view descrip
         throw std::invalid_argument(std::format("{} est obligatoire", description));
     }
 }
+
+static_assert(std::is_abstract_v<Personne>);
+static_assert(std::has_virtual_destructor_v<Personne>);
+static_assert(!std::is_copy_constructible_v<Personne>);
 
 } // namespace uin
