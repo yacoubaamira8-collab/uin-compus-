@@ -16,6 +16,7 @@ add_library(uincampus_core
     src/etudiant.cpp
     src/enseignant.cpp
     src/administratif.cpp
+    src/evaluation.cpp
 )
 
 target_include_directories(uincampus_core PUBLIC include)
